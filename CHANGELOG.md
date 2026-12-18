@@ -43,7 +43,7 @@ First version.
 
 ### Requirements
 
-- Firefox 128 or later (Manifest V3 content scripts that run in the page's context).
+- Firefox 140 or later, or Firefox for Android 142 or later. The extension itself needs Firefox 128 (content scripts that run in the page's context). The higher minimums are the first versions that read the `data_collection_permissions` key, so that Mozilla's validation report is clean.
 
 ### Development
 
@@ -58,4 +58,3 @@ First version.
   - The "remember" option finds the quality menu by the CSS class `.ytp-quality-menu .ytp-menuitem` and reads each row's text. A YouTube redesign of that menu would break it.
   - Auto is detected as the last row of that menu, or any row whose text says "auto".
 - Temporary add-ons loaded from `about:debugging` don't take part in cross-device sync.
-- `web-ext lint` shows 2 warnings: the `data_collection_permissions` key needs Firefox 140+ (Android 142+), while the minimum version is 128. Older versions ignore the key.

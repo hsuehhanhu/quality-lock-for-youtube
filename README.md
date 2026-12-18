@@ -1,6 +1,6 @@
 # Video Quality Lock for YouTube
 
-A small Firefox extension (Manifest V3, Firefox 128+) that sets YouTube videos to your preferred quality. If a video doesn't offer that quality, it uses the best one below it.
+A small Firefox extension (Manifest V3, Firefox 140+, Firefox for Android 142+) that sets YouTube videos to your preferred quality. If a video doesn't offer that quality, it uses the best one below it.
 
 ## Use
 

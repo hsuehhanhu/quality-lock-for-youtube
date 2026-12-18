@@ -56,3 +56,7 @@ pnpm exec web-ext sign --source-dir dist --channel=unlisted --api-key=... --api-
 Developer Edition and Nightly can install an unsigned build if `xpinstall.signatures.required` is set to `false` in `about:config`.
 
 If you ever submit it for listing on addons.mozilla.org, Mozilla asks for the source and build steps: `pnpm install --frozen-lockfile && pnpm build` is enough.
+
+## License
+
+[MIT](LICENSE)

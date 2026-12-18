@@ -13,6 +13,8 @@ A small Firefox extension (Manifest V3, Firefox 128+) that sets YouTube videos t
 
 That option reads the rows of YouTube's quality menu (`.ytp-quality-menu .ytp-menuitem`) by their text, so a redesign of that menu could break it. Everything else uses the player's own API.
 
+See [CHANGELOG.md](CHANGELOG.md) for version notes.
+
 ## Where the setting is stored
 
 In `browser.storage.sync`, with a copy in `browser.storage.local`. It syncs through Firefox Sync (tick "Add-ons" in Sync settings) and survives clearing cookies or site data. If sync is unavailable, the local copy is used.

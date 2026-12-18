@@ -1,5 +1,5 @@
 {
-  "name": "quality-lock-for-youtube",
+  "name": "video-quality-lock-for-youtube",
   "version": "1.0.0",
   "private": true,
   "description": "Firefox extension that keeps YouTube at your preferred quality.",

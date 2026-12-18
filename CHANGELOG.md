@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Quality Lock for YouTube are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+All notable changes to Video Quality Lock for YouTube are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## 1.0.0 – 2026-12-17
 
@@ -11,7 +11,7 @@ First version.
 - Sets every YouTube video to the quality you choose in the toolbar popup. If a video doesn't offer that quality, it uses the best one below it. If you choose something lower than anything the video offers, it uses the lowest one on offer.
 - Applies the choice when a video loads, when you move to another video without a page reload, and straight away to a video that is already playing when you change the setting.
 - Switches the quality back when YouTube changes it during playback, for example after an ad or a resize.
-- Works on `www.youtube.com` and `m.youtube.com`.
+- Works on `https://www.youtube.com` and `https://m.youtube.com` only. It has no access to any other site.
 
 ### Popup
 
@@ -34,7 +34,7 @@ First version.
 ### Privacy
 
 - Collects no data and makes no network requests. The manifest declares `data_collection_permissions: none`.
-- The only permission is `storage`. The content scripts run only on YouTube pages.
+- The only permission is `storage`. The content scripts run only on `https://www.youtube.com` and `https://m.youtube.com`.
 
 ### How it works
 

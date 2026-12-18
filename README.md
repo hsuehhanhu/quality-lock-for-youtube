@@ -1,4 +1,4 @@
-# Quality Lock for YouTube
+# Video Quality Lock for YouTube
 
 A small Firefox extension (Manifest V3, Firefox 128+) that sets YouTube videos to your preferred quality. If a video doesn't offer that quality, it uses the best one below it.
 
@@ -49,7 +49,7 @@ The popup is built by `vp build` as an ordinary Vite app. The two content script
 Release Firefox only installs signed add-ons. Package and sign it as an unlisted add-on with:
 
 ```sh
-pnpm package    # builds, then writes web-ext-artifacts/quality_lock_for_youtube-<version>.zip
+pnpm package    # builds, then writes web-ext-artifacts/video_quality_lock_for_youtube-<version>.zip
 pnpm exec web-ext sign --source-dir dist --channel=unlisted --api-key=... --api-secret=...
 ```
 

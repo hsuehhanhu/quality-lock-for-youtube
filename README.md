@@ -19,6 +19,43 @@ See [CHANGELOG.md](CHANGELOG.md) for version notes.
 
 In `browser.storage.sync`, with a copy in `browser.storage.local`. It syncs through Firefox Sync (tick "Add-ons" in Sync settings) and survives clearing cookies or site data. If sync is unavailable, the local copy is used.
 
+## Building from source (for add-on reviewers)
+
+The add-on is built from the TypeScript source in this repository. The uploaded package contains exactly the files in `dist/` that the steps below produce. Nothing is minified or obfuscated.
+
+### Requirements
+
+- **Operating system:** built and tested on macOS. There are no OS-specific steps, so Linux and Windows should work, but I haven't tried them.
+- **Node.js 26** (tested with v26.15.1). Install it from https://nodejs.org/, or with a version manager such as nvm or fnm.
+- **pnpm 12.18.0**, the version pinned in the `packageManager` field of `package.json`. Install it with `npm install -g pnpm@12.18.0`.
+- **Network access**, so that `pnpm install` can download the dependencies pinned in `pnpm-lock.yaml`.
+- Nothing else needs installing. The build tool, Vite+ (which bundles Vite and tsdown), is a dev dependency that `pnpm install` fetches. No global `vp` is needed.
+
+### Steps
+
+1. Unzip the source and `cd` into the folder.
+2. `pnpm install --frozen-lockfile`
+3. `pnpm build`
+
+`pnpm build` is the build script. It is the `build` script in `package.json` (`vp build && vp pack`) and runs every step:
+
+- `vp build` bundles the popup (`popup.html`, `src/popup/`) and copies `public/` (the manifest and icon) into `dist/`.
+- `vp pack` bundles each content script into one self-contained file in `dist/content/`.
+
+The result is in `dist/`:
+
+```
+manifest.json
+popup.html
+assets/popup-<hash>.js
+assets/popup-<hash>.css
+content/bridge.iife.js
+content/page.iife.js
+icons/icon.svg
+```
+
+The `<hash>` parts are content hashes, so the same source gives the same file names. To also create the zip that was uploaded, run `pnpm package`. It writes `web-ext-artifacts/video_quality_lock_for_youtube-<version>.zip`.
+
 ## Development
 
 Written in TypeScript and built with [Vite+](https://viteplus.dev) (`vp`); packages are managed with pnpm.
@@ -55,7 +92,7 @@ pnpm exec web-ext sign --source-dir dist --channel=unlisted --api-key=... --api-
 
 Developer Edition and Nightly can install an unsigned build if `xpinstall.signatures.required` is set to `false` in `about:config`.
 
-If you ever submit it for listing on addons.mozilla.org, Mozilla asks for the source and build steps: `pnpm install --frozen-lockfile && pnpm build` is enough.
+When you submit it to addons.mozilla.org, Mozilla asks for the source and build steps. Create the source zip with `git archive --format=zip -o source.zip HEAD`; [Building from source](#building-from-source-for-add-on-reviewers) is the build guide.
 
 ## License
 

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <rect id="tooth" x="38" y="17" width="12" height="16" rx="3"/>
+    <g id="gear">
+      <circle cx="44" cy="52" r="24"/>
+      <use href="#tooth"/>
+      <use href="#tooth" transform="rotate(45 44 52)"/>
+      <use href="#tooth" transform="rotate(90 44 52)"/>
+      <use href="#tooth" transform="rotate(135 44 52)"/>
+      <use href="#tooth" transform="rotate(180 44 52)"/>
+      <use href="#tooth" transform="rotate(225 44 52)"/>
+      <use href="#tooth" transform="rotate(270 44 52)"/>
+      <use href="#tooth" transform="rotate(315 44 52)"/>
+    </g>
+    <!-- Clears a gap in the cog around the badge. -->
+    <mask id="badge-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+      <rect width="96" height="96" fill="#fff"/>
+      <rect x="56" y="5" width="35" height="28" rx="9" fill="#000"/>
+    </mask>
+  </defs>
+
+  <rect width="96" height="96" rx="20" fill="#1c1b22"/>
+
+  <!-- Outlined cog, centred in the square: a thick light stroke, then the dark fill on
+       top leaves only the outer edge. -->
+  <g mask="url(#badge-gap)">
+    <g transform="translate(48 48) scale(0.85) translate(-44 -52)">
+      <use href="#gear" fill="#cfd4dc" stroke="#cfd4dc" stroke-width="6" stroke-linejoin="round"/>
+      <use href="#gear" fill="#1c1b22"/>
+      <circle cx="44" cy="52" r="11" fill="#1c1b22" stroke="#cfd4dc" stroke-width="3"/>
+    </g>
+  </g>
+
+  <rect x="58" y="8" width="32" height="22" rx="6" fill="#e62117"/>
+  <text x="74" y="25" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">HD</text>
+</svg>

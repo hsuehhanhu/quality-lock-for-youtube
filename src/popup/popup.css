@@ -1,0 +1,62 @@
+body {
+  width: 240px;
+  margin: 0;
+  padding: 12px;
+  font:
+    13px system-ui,
+    sans-serif;
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+select {
+  width: 100%;
+  padding: 4px;
+  font: inherit;
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: #666;
+  font-size: 11px;
+}
+
+#status {
+  min-height: 1.2em;
+  margin: 6px 0 0;
+  color: #0a7d32;
+  font-size: 11px;
+}
+
+#status.error {
+  color: #b00020;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: #2b2a33;
+    color: #fbfbfe;
+  }
+  .hint {
+    color: #b0b0b8;
+  }
+}
+
+.check {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin-top: 12px;
+}
+
+.check input {
+  margin-top: 2px;
+}

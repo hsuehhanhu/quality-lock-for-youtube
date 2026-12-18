@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Quality Lock for YouTube",
+  "version": "1.0.0",
+  "description": "Always plays YouTube videos at your preferred quality (or the best one below it).",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "youtube-quality-lock@local",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": ["storage"],
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "action": {
+    "default_title": "Quality Lock for YouTube",
+    "default_icon": "icons/icon.svg",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+      "js": ["content/bridge.iife.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["*://www.youtube.com/*", "*://m.youtube.com/*"],
+      "js": ["content/page.iife.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}

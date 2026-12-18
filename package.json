@@ -1,0 +1,19 @@
+{
+  "name": "youtube-quality-lock",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firefox extension that keeps YouTube at your preferred quality.",
+  "type": "module",
+  "scripts": {
+    "build": "vp build && vp pack",
+    "verify": "vp check && vp test run && pnpm build && web-ext lint -s dist",
+    "package": "pnpm build && web-ext build -s dist --overwrite-dest"
+  },
+  "devDependencies": {
+    "@types/firefox-webext-browser": "^143.0.0",
+    "@types/node": "^24.0.0",
+    "vite-plus": "catalog:",
+    "web-ext": "^10.10.0"
+  },
+  "packageManager": "pnpm@12.18.0"
+}
